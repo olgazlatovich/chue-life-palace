@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дом жизни · Калькулятор Чуе</title>
+<style>
+:root{--bg:#f7f4fa;--ink:#30223f;--muted:#75697f;--purple:#583778;--coral:#d96657;--border:#e4dce9;--white:#fff;--good:#2b7158;--warn:#9d473d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}main{max-width:1060px;margin:auto;padding:24px 18px 48px}header{background:var(--purple);color:#fff;border-radius:22px;padding:26px 24px;margin-bottom:18px}header p{margin:0;color:#f9d3d0;font-size:14px;font-weight:600;letter-spacing:.05em}h1{font-size:clamp(26px,5vw,40px);line-height:1.12;margin:9px 0 0}h2{font-size:21px;margin:0 0 14px}h3{font-size:16px;margin:0 0 9px}.panel{background:#fff;border:1px solid var(--border);border-radius:19px;padding:20px;margin-bottom:16px;box-shadow:0 4px 16px #47334e07}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}label{display:block;font-size:13px;font-weight:650;margin-bottom:6px;color:#544760}select,input[type=number]{display:block;width:100%;border:1px solid #d8cbe1;border-radius:11px;background:#fff;color:var(--ink);font:inherit;padding:12px;min-height:48px}select:focus,input:focus,button:focus-visible{outline:3px solid #d6bbef;outline-offset:2px}.hint{font-size:13px;color:var(--muted);margin:10px 0 0}.toggle{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.toggle button{border:1px solid var(--border);background:white;color:var(--purple);border-radius:30px;font:inherit;font-size:14px;font-weight:600;padding:9px 14px;cursor:pointer}.toggle button[aria-pressed=true]{background:var(--purple);color:white;border-color:var(--purple)}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.result{border-radius:17px;padding:17px;background:#eee5f5;color:#533476}.result.current{background:#fbe8e4;color:#93463c}.result .tag{font-size:13px;font-weight:650}.char{font-size:48px;font-weight:650;line-height:1.1;margin:8px 0 5px}.animal{font-size:20px;font-weight:650}.source{font-size:13px;color:var(--muted);margin-top:10px}.stars{display:grid;grid-template-columns:1fr 1fr;gap:12px}.starbox{border-radius:13px;padding:13px 15px;background:#f1f8f4}.starbox.warning{background:#fdf1ef}.starbox h3{color:var(--good)}.starbox.warning h3{color:var(--warn)}ul.starlist{list-style:none;margin:0;padding:0}ul.starlist li{padding:6px 0;border-top:1px solid #d9e4dd;font-size:14px}ul.starlist li:first-child{border-top:0}ul.starlist .han{font-size:19px;font-weight:650;margin-right:7px}.warning ul.starlist li{border-color:#f0d9d4}.tablegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.cell{border-radius:10px;border:1px solid var(--border);padding:10px 8px;text-align:center;background:#fff;font-size:13px}.cell b{display:block;color:var(--purple);font-size:23px}.cell.active{border:2px solid var(--coral);background:#fff1ee}.cell.active b{color:#984d43}.yeargrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.yearcell{border:1px solid var(--border);border-radius:10px;padding:9px 5px;text-align:center;background:#fff;color:var(--ink);font:inherit;cursor:pointer}.yearcell strong{font-size:22px;display:block;color:var(--purple)}.yearcell small{display:block;font-size:11px}.yearcell.sel{background:#fbe8e4;border-color:var(--coral)}.yearcell .avail{color:var(--good);font-size:11px}.muted{color:var(--muted);font-size:13px}.notice{padding:13px;background:#f5f0f8;border-radius:11px;font-size:14px}.footer{text-align:center;font-size:12px;color:var(--muted);margin-top:24px}details{margin-top:10px}summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--purple)}[hidden]{display:none!important}
+@media(max-width:600px){main{padding:12px 12px 32px}header{padding:22px 17px;border-radius:17px}.panel{padding:15px;border-radius:15px}.form-grid,.stars{grid-template-columns:1fr}.yeargrid{grid-template-columns:repeat(3,minmax(0,1fr))}.tablegrid{grid-template-columns:repeat(3,minmax(0,1fr))}.result{padding:13px}.char{font-size:40px}.animal{font-size:17px}}
+@media print{body{background:white}main{padding:0}header,.panel{box-shadow:none;break-inside:avoid}.yearcell{border:1px solid #aaa}}
+</style></head>
+<body><main>
+<header><p>КИТАЙСКАЯ АСТРОЛОГИЯ ПО-РУССКИ · ЧУЕ</p><h1>Дом жизни и годовая стоянка</h1></header>
+<section class="panel"><h2>Данные для расчёта</h2>
+<div class="toggle" role="group" aria-label="Способ расчёта"><button id="modeCalc" type="button" aria-pressed="true">По сезону и часу</button><button id="modeKnown" type="button" aria-pressed="false">Дом жизни уже известен</button></div>
+<div class="form-grid">
+<div id="seasonWrap"><label for="season">Сезон рождения (срединный термин)</label><select id="season"></select></div>
+<div id="hourWrap"><label for="hour">Час рождения по солнечному времени</label><select id="hour"></select></div>
+<div id="knownWrap" hidden><label for="known">Натальный Дом жизни (земная ветвь)</label><select id="known"></select></div>
+<div><label for="birth">Земная ветвь года рождения</label><select id="birth"></select></div>
+<div><label for="year">Год прогноза</label><input type="number" id="year" value="2027" min="1" max="9999" inputmode="numeric"></div>
+</div>
+<p class="hint">Сезон выбирается по последнему наступившему срединному термину 中氣. Границы приблизительные: у рождённых около смены термина нужен его точный момент в год рождения. Час и ветвь года рождения выбираются по правилам школы Чуе, с учётом истинного солнечного времени и зимнего солнцестояния.</p>
+</section>
+<section class="panel" aria-live="polite"><h2>Результат</h2><div class="result-grid"><div class="result"><div class="tag">Натальный Дом жизни 命宮</div><div class="char" id="lifeChar"></div><div class="animal" id="lifeAnimal"></div></div><div class="result current"><div class="tag" id="limitLabel"></div><div class="char" id="limitChar"></div><div class="animal" id="limitAnimal"></div></div></div><div class="source" id="yearNote"></div>
+<details><summary>Проверочная формула</summary><p class="muted" id="formula"></p></details></section>
+<section class="panel"><h2>Символические звёзды · Сан Сат</h2><div id="stars"></div></section>
+<section class="panel"><h2>Стоянки для всех 12 Домов жизни</h2><p class="hint">При выбранной ветви года рождения и годе прогноза. Выделен текущий натальный Дом жизни.</p><div id="allHouses" class="tablegrid" style="margin-top:13px"></div></section>
+<section class="panel"><h2>Перемещение стоянки за 12 лет</h2><p class="hint">Нажми на год, чтобы посмотреть его стоянку и доступные звёзды.</p><div id="years" class="yeargrid" style="margin-top:13px"></div></section>
+<div class="footer">Расчёт стоянки сверён по таблицам 2024, 2026 и 2027 гг. Иероглифы и перевод редких звёзд подлежат дальнейшей сверке.</div>
+</main>
+<script>
+const branches=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+const animals=['Крыса','Бык','Тигр','Кролик','Дракон','Змея','Лошадь','Коза','Обезьяна','Петух','Собака','Свинья'];
+const stems=['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+const terms=[
+['大寒','Большие холода','январь — февраль','20.01–19.02'],
+['雨水','Дождевая вода','февраль — март','19.02–20.03'],
+['春分','Весеннее равноденствие','март — апрель','20.03–20.04'],
+['穀雨','Хлебные дожди','апрель — май','20.04–21.05'],
+['小滿','Малое наполнение','май — июнь','21.05–21.06'],
+['夏至','Летнее солнцестояние','июнь — июль','21.06–23.07'],
+['大暑','Большая жара','июль — август','23.07–23.08'],
+['處暑','Окончание жары','август — сентябрь','23.08–23.09'],
+['秋分','Осеннее равноденствие','сентябрь — октябрь','23.09–23.10'],
+['霜降','Выпадение инея','октябрь — ноябрь','23.10–22.11'],
+['小雪','Малый снег','ноябрь — декабрь','22.11–22.12'],
+['冬至','Зимнее солнцестояние','декабрь — январь','22.12–20.01']
+];
+const times=['23:00–01:00','01:00–03:00','03:00–05:00','05:00–07:00','07:00–09:00','09:00–11:00','11:00–13:00','13:00–15:00','15:00–17:00','17:00–19:00','19:00–21:00','21:00–23:00'];
+const names={
+'月德':'Лунное благословение','天德':'Небесное благословение','天乙':'Небесный ангел (Благородный)','天喜':'Небесная радость','福星':'Звезда удачи','天解':'Небесное решение','地解':'Земное решение','八座':'Восемь повозок','天廚':'Небесный повар','天厨':'Небесный повар','驛馬':'Лошадь путешествий','將星':'Звезда лидера','歲合':'Комбинация к годовому лидеру','祿勳':'Заслуги и благосостояние','歲駕':'Великий князь +','華蓋':'Умный, но одинокий','太陽':'Солнце','太陰':'Луна','紅鸞':'Противоположный пол помогает','文昌':'Академическая звезда','玉堂':'Нефритовый холл','三台':'Три сцены','國印':'Печать чиновника','龍德':'Замок дракона','紫微':'Полярная звезда','唐符':'Правительственный талисман','天官':'Небесный судья','天福':'Небесная удача','天財':'Небесные деньги','飛財':'Деньги','金輿':'Золотая колесница','月將':'Лунный генерал (рабочий перевод)','金奥':'Дворец сокровищ','革动':'Звезда силы (как в источнике)','官樣':'Перевод в источнике отсутствует','天空':'Пустое небо','死符':'Талисман смерти','小耗':'Малая потеря','大耗':'Большая потеря','咸池':'Солёное озеро','六害':'Шесть вредов','歲破':'Суйпо, Разрушитель года','欄干':'Забор','蘭干':'Забор (вариант написания в источнике)','月煞':'Лунный Сат','暴敗':'Внезапный провал','天厄':'Небесная катастрофа','亡神':'Забывчивый','白虎':'Белый тигр','飛廉':'Летящая занавеска','飛簾':'Летящая занавеска','大煞':'Большой Сат','浮沉':'Взлёты и падения','捲舌':'Сплетни','絞煞':'Удушающий Сат (рабочий перевод)','寡宿':'Женщина спит одна','披麻':'Похоронные одежды','天狗':'Небесная собака','吊客':'Похоронный гость','病符':'Талисман болезни','陌越':'Перебор','太歲':'Тайсуй','劍鋒':'Острое лезвие','陽刃':'Янский нож','伏屍':'Мёртвое тело','劫煞':'Ограбление и убийство','劫殺':'Ограбление и убийство','孤辰':'Одинокая звезда','晦氣':'Неудачное Ци','喪門':'Похоронная дверь','孤虛':'Одиночество и пустота (рабочий перевод)','災煞':'Сат катастроф','披頭':'Грязные волосы','貫索':'Удавка','勾神':'Цепляющий дух (рабочий перевод)','黃幡':'Жёлтый флаг','天煞':'Небесный Сат','五鬼':'Пять духов','指背':'Указующий палец','官符':'Правительственный талисман','天哭':'Небесные слёзы','破碎':'Разбитый на кусочки','三系':'Три наказания (как в источнике)','扳鞍':'Седло','直符':'Прямой талисман','豹尾':'Ягуар','地煞':'Сат земли','歲煞':'Сат года','勾絞':'Преступление','卒暴':'Внезапность (чтение и перевод предварительные)'
+};
+const datasets={
+2024:[
+['月德 飛財 將星 天德','白虎 五鬼 披頭 大煞'],
+['福星 天德 天乙','扳鞍 寡宿 捲舌 披麻'],
+['福星 驛馬 祿勳','天狗 天哭 吊客'],
+['','六害 陌越 病符'],
+['金輿 華蓋 歲駕 月將','黃幡 伏屍 劍鋒 太歲'],
+['文昌 天喜 太陽','晦氣 孤辰 劫殺'],
+['天解 八座','浮沉 喪門 災煞 飛廉'],
+['天乙 太陰 天官','歲煞 勾絞 貫索 卒暴'],
+['天財 三台','指背 官符 地煞'],
+['天官 玉堂 歲合 地解','小耗 死符 咸池'],
+['國印','欄干 大耗 歲破 豹尾'],
+['紅鸞 龍德 紫微','亡神 天厄 暴敗']
+],
+2026:[
+['天官 福星 天福 唐符','蘭干 大耗 天哭 災煞 歲破'],
+['龍德 紫微 國印','歲煞 天厄 暴敗 六害'],
+['','指背 地煞 白虎 飛簾'],
+['天喜 福星 天德','披麻 捲舌 咸池'],
+['八座 天解 月德','吊客 浮沉 寡宿 豹尾'],
+['官樣 天廚','陌越 破碎 病符 亡神'],
+['革动 將星 歲駕','太歲 伏屍 劍鋒 三系'],
+['太陽 玉堂 歲合 金奥','扳鞍 直符 晦氣'],
+['驛馬 文昌 飛財','喪門 孤辰'],
+['紅鸞 天乙 太陰 飛財','勾絞 貫索'],
+['三台 華蓋 地解 天財','披頭 黃幡 官符 五鬼'],
+['月德 天乙 歲合','小耗 死符 劫殺']
+],
+2027:[
+['月德','死符 小耗 咸池 六害'],
+['唐符','歲破 大耗 欄干 月煞'],
+['國印 龍德 紫微 天喜','暴敗 天厄 亡神'],
+['將星 天解','白虎 飛廉 大煞 浮沉'],
+['天德 福星 八座','捲舌 絞煞 寡宿 披麻'],
+['天廚 驛馬','天狗 吊客'],
+['歲合 祿勳','病符 陌越'],
+['歲駕 華蓋','太歲 劍鋒 陽刃 伏屍'],
+['天空 太陽 紅鸞','劫煞 孤辰 晦氣'],
+['文昌 玉堂','喪門 孤虛 災煞 披頭'],
+['地解 太陰','貫索 勾神 黃幡 天煞'],
+['三台 天乙','五鬼 指背 官符 天哭']
+]};
+const $=id=>document.getElementById(id),mod=(n,m)=>((n%m)+m)%m, lifePalace=(s,h)=>mod(3-s-h,12), annualPalace=(life,birth,year)=>mod(life+birth-mod(year-2020,12),12);
+function options(id,labels,selected){$(id).replaceChildren(...labels.map((label,i)=>{const o=document.createElement('option');o.value=i;o.textContent=label;return o}));$(id).value=selected;}
+options('season',terms.map(t=>t[2]+' · '+t[3]+' · '+t[0]+' '+t[1]),10);
+options('hour',branches.map((b,i)=>b+' '+animals[i]+' · '+times[i]),5);
+options('birth',branches.map((b,i)=>b+' '+animals[i]),11);options('known',branches.map((b,i)=>b+' '+animals[i]),0);
+let knownMode=false;
+function mode(v){knownMode=v;$('modeCalc').setAttribute('aria-pressed',String(!v));$('modeKnown').setAttribute('aria-pressed',String(v));$('seasonWrap').hidden=v;$('hourWrap').hidden=v;$('knownWrap').hidden=!v;render()}
+$('modeCalc').onclick=()=>mode(false);$('modeKnown').onclick=()=>mode(true);
+function starGroup(str,warning){const div=document.createElement('div');div.className='starbox'+(warning?' warning':'');const h=document.createElement('h3');h.textContent=warning?'Нижняя группа':'Верхняя группа';div.append(h);const ul=document.createElement('ul');ul.className='starlist';for(const name of str.split(' ').filter(Boolean)){const li=document.createElement('li'),han=document.createElement('span');han.className='han';han.textContent=name;li.append(han,document.createTextNode(names[name]||'Перевод уточняется'));ul.append(li)}if(!str){const li=document.createElement('li');li.textContent='В источнике не указаны';ul.append(li)}div.append(ul);return div;}
+function render(){
+const year=Number($('year').value);if(!Number.isInteger(year)||year<1||year>9999){$('yearNote').textContent='Введите корректный год прогноза.';return}
+const birth=Number($('birth').value),s=Number($('season').value),h=Number($('hour').value),life=knownMode?Number($('known').value):lifePalace(s,h),yb=mod(year-2020,12),limit=annualPalace(life,birth,year);
+$('lifeChar').textContent=branches[life];$('lifeAnimal').textContent=animals[life];$('limitChar').textContent=branches[limit];$('limitAnimal').textContent=animals[limit];$('limitLabel').textContent='Стоянка 小限 · '+year;
+$('yearNote').textContent='Год прогноза: '+stems[mod(year-1984,10)]+branches[yb]+' · '+animals[yb]+'. Натальный Дом жизни остаётся неизменным.';
+$('formula').textContent=(knownMode?'Натальный Дом жизни задан вручную. ': 'Дом жизни: (3 − '+s+' − '+h+') mod 12 = '+life+'. ')+'Стоянка: ('+life+' + '+birth+' − '+yb+') mod 12 = '+limit+'. Нумерация ветвей начинается с 子 = 0.';
+const area=$('stars');area.replaceChildren();if(datasets[year]){const g=document.createElement('div');g.className='stars';g.append(starGroup(datasets[year][limit][0],false),starGroup(datasets[year][limit][1],true));area.append(g);const p=document.createElement('p');p.className='hint';p.textContent='Состав групп перенесён из предоставленной таблицы '+year+' года. Верхняя группа не означает, что каждая звезда безусловно благоприятна. Русские названия учтены по учебным материалам; отдельные чтения и переводы ещё уточняются.';area.append(p)}else{const p=document.createElement('div');p.className='notice';p.textContent='Стоянка рассчитана. Для '+year+' года таблица Сан Сат пока не загружена. Звёзды доступны за 2024, 2026 и 2027 годы.';area.append(p)}
+const all=$('allHouses');all.replaceChildren();branches.forEach((b,i)=>{const a=annualPalace(i,birth,year),d=document.createElement('div');d.className='cell'+(i===life?' active':'');d.append(document.createTextNode('ДЖ '+b+' '+animals[i]));const strong=document.createElement('b');strong.textContent='→ '+branches[a];d.append(strong,document.createTextNode(animals[a]));all.append(d)});
+const ys=$('years');ys.replaceChildren();const first=Math.min(Math.max(1,year-3),9988);for(let j=0;j<12;j++){const y=first+j,a=annualPalace(life,birth,y),bt=document.createElement('button');bt.type='button';bt.className='yearcell'+(y===year?' sel':'');bt.innerHTML=y+'<strong>'+branches[a]+'</strong><small>'+animals[a]+'</small>'+(datasets[y]?'<span class="avail">Сан Сат</span>':'');bt.onclick=()=>{$('year').value=y;render()};ys.append(bt)}
+}
+['season','hour','birth','known','year'].forEach(id=>$(id).addEventListener('input',render));render();
+</script>
+</body></html>
